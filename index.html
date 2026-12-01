@@ -800,7 +800,9 @@ const projects = [
   url: 'https://github.com/Encore-sd/Encore',
   desc: 'A wearable and app that recall your day. "Where are my keys?"',
   meta: '2026 · UCF capstone · React Native · Whisper · Qwen3 · RAG',
-  cover: { kind: 'encore' } },
+  // contain, on the banner's own background: a narrow card letterboxes the wordmark instead of clipping it
+  cover: { kind: 'image', src: 'assets/projects/encore.png', bg: '#1f1e27', fit: 'contain',
+    alt: 'The Encore wordmark, with the o drawn as a purple ring around a teal dot' } },
 { id: 'capcheck', year: '2026', name: 'CapChecker', hackathon: true,
   url: 'https://github.com/azizu06/CapChecker',
   desc: 'Fact checks short form finance videos into a 0 to 100 Cap Score (truth score).',
@@ -865,7 +867,7 @@ const ProjectCover = ({ cover, accent, featured }) => {
           borderBottom: cover.light ? '1px solid var(--line-soft)' : 'none'
         }}>
           <img src={cover.src} alt={cover.alt} loading="lazy"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: cover.position || 'center', display: 'block' }} />
+            style={{ width: '100%', height: '100%', objectFit: cover.fit || 'cover', objectPosition: cover.position || 'center', display: 'block' }} />
         </div>
       );
 
@@ -893,19 +895,6 @@ const ProjectCover = ({ cover, accent, featured }) => {
               <rect className="sg-bar" x="58" y="123" width="90" height="6" rx="3" fill="#C99413" style={{ animationDelay: '0.24s' }} />
             </g>
           </svg>
-        </div>
-      );
-
-    case 'encore':
-      return (
-        <div style={{ ...coverBox, padding: '16px 22px', lineHeight: 1.65, whiteSpace: 'pre' }}>
-          <div><span style={cMid}>mic</span>{' ──▶ '}<span style={cWhite}>trigger model</span>{'  '}<span style={cDim}>always on, tiny</span></div>
-          <div>{'          │ '}<span style={cDim}>only when needed</span></div>
-          <div>{'          ▼'}</div>
-          <div>{'      Whisper · MobileCLIP2 · Qwen3-0.6B'}</div>
-          <div>{'          ▼'}</div>
-          <div>{'      '}<span style={cOk}>EvoGraph-R1</span>{' knowledge graph'}</div>
-          <div style={cWhite}>&gt; "where are my keys?"</div>
         </div>
       );
 
